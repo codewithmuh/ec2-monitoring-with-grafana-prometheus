@@ -1,6 +1,27 @@
-# EC2 Monitoring with Grafana, Prometheus
+# EC2 Monitoring with Prometheus & Grafana
+
+<p align="center">
+  <a href="https://github.com/codewithmuh/ec2-monitoring-with-grafana-prometheus/releases"><img src="https://img.shields.io/github/v/release/codewithmuh/ec2-monitoring-with-grafana-prometheus?color=blue&label=version&style=flat-square" alt="GitHub Release"></a>
+  <a href="https://github.com/codewithmuh/ec2-monitoring-with-grafana-prometheus/stargazers"><img src="https://img.shields.io/github/stars/codewithmuh/ec2-monitoring-with-grafana-prometheus?style=flat-square" alt="Stars"></a>
+  <a href="https://github.com/codewithmuh/ec2-monitoring-with-grafana-prometheus/network/members"><img src="https://img.shields.io/github/forks/codewithmuh/ec2-monitoring-with-grafana-prometheus?style=flat-square" alt="Forks"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg?style=flat-square" alt="License: MIT"></a>
+  <a href="https://youtube.com/@codewithmuh"><img src="https://img.shields.io/badge/YouTube-%40codewithmuh-FF0000?style=flat-square&logo=youtube&logoColor=white" alt="YouTube"></a>
+  <br>
+  <img src="https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&logo=prometheus&logoColor=white" alt="Prometheus">
+  <img src="https://img.shields.io/badge/Grafana-F46800?style=flat-square&logo=grafana&logoColor=white" alt="Grafana">
+  <img src="https://img.shields.io/badge/AWS-EC2-FF9900?style=flat-square&logo=amazon-aws&logoColor=white" alt="AWS EC2">
+  <img src="https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker Compose">
+</p>
 
 Monitor your EC2 server (or any Linux server) using Prometheus and Grafana, all deployed via Docker Compose.
+
+```mermaid
+flowchart LR
+    Host["AWS EC2 Host<br/>(CPU / Memory / Disk / Network)"] --> Exporter["Node Exporter<br/><code>:9100/metrics</code>"]
+    Exporter -->|Scrape every 15s| Prom["Prometheus Container<br/><code>:9090</code> (Time-Series DB)"]
+    Prom --> Grafana["Grafana Container<br/><code>:3000</code> (Dashboards & Visuals)"]
+    Grafana --> Engineer["DevOps Engineer<br/>(Real-Time Analytics & Alerts)"]
+```
 
 ![Github Actions (2)](https://github.com/user-attachments/assets/21f778a9-2216-4537-9792-2f873584aa8e)
 
